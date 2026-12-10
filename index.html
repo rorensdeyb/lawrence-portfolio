@@ -284,46 +284,27 @@
                             <img src="images/Tools & Platform/figma.webp" alt="Figma logo" class="skill-block-icon">
                             <div>
                                 <h3>Figma Basic Skills</h3>
-                                <p>I have basic skills in using Figma, particularly in creating low-fidelity wireframes to plan application layouts, user flows, and interface structures. I use wireframing to visualize how a system will work across different platforms before development.</p>
-                            </div>
-                        </div>
-                        <div class="figma-switches">
-                            <div class="switch-group">
-                                <span>Role</span>
-                                <div class="segmented" id="roleSwitch">
-                                    <button class="active" data-role="user">User</button>
-                                    <button data-role="admin">Admin</button>
-                                </div>
+                                <p>I have experience using Figma to design application interfaces, create low-fidelity and high-fidelity wireframes, and develop interactive prototypes. I use these tools to visualize application layouts, establish user flows, and demonstrate user interactions before development.</p>
+                                <p>Explore my low-fidelity and high-fidelity wireframe designs through the links below.</p>
                             </div>
                         </div>
                         <div class="figma-card">
                             <div class="figma-slider">
-                                <div class="figma-view active" data-view="user">
-                                    <div class="slide active"><img src="images/figma-pc-user/Screenshot 2026-09-18 171221.png" alt="PC user wireframe"></div>
-                                    <div class="slide"><img src="images/figma-pc-user/Screenshot 2026-09-18 171231.png" alt="PC user wireframe"></div>
-                                    <div class="slide"><img src="images/figma-pc-user/Screenshot 2026-09-18 171249.png" alt="PC user wireframe"></div>
-                                    <div class="slide"><img src="images/figma-pc-user/Screenshot 2026-09-18 171302.png" alt="PC user wireframe"></div>
-                                </div>
-                                <div class="figma-view" data-view="admin">
-                                    <div class="slide active"><img src="images/figma-pc-admin/Screenshot 2026-09-18 170623.png" alt="PC admin wireframe"></div>
-                                    <div class="slide"><img src="images/figma-pc-admin/Screenshot 2026-09-18 170643.png" alt="PC admin wireframe"></div>
-                                    <div class="slide"><img src="images/figma-pc-admin/Screenshot 2026-09-18 170705.png" alt="PC admin wireframe"></div>
-                                    <div class="slide"><img src="images/figma-pc-admin/Screenshot 2026-09-18 170727.png" alt="PC admin wireframe"></div>
-                                </div>
+                                <iframe title="PLANORA interactive Figma prototype" width="100%" height="100%" src="https://embed.figma.com/proto/VByaOE9HaSPpweARxlsu1e/All-In-One-Planner-PLANORA-?node-id=184-768&p=f&scaling=scale-down&content-scaling=fixed&page-id=94%3A1446&starting-point-node-id=184%3A768&embed-host=share" allowfullscreen></iframe>
                             </div>
                             <div class="figma-info">
-                                <h4 id="figmaCaption">User Wireframes</h4>
-                                <p>Low-fidelity PC wireframes</p>
+                                <h4>PLANORA Prototype</h4>
+                                <p>Interactive Figma prototype</p>
                             </div>
                             <div class="figma-live-links">
-                                <a href="https://www.figma.com/design/lyt9knhy4jYUFFLDeZewF5/CAPSTONE-WIREFRAME-WEB-VERSION-?node-id=0-1&t=79I6SPfcKHcP5n3E-1" target="_blank" rel="noopener" class="figma-live-link">
-                                    <i class="fas fa-desktop"></i>
-                                    <span>PC Platform</span>
+                                <a href="https://www.figma.com/design/VByaOE9HaSPpweARxlsu1e/All-In-One-Planner-PLANORA-?node-id=0-1&t=fMcYZSxlJb2bHxfU-1" target="_blank" rel="noopener" class="figma-live-link">
+                                    <i class="fas fa-layer-group"></i>
+                                    <span>Low Fidelity</span>
                                     <i class="fas fa-arrow-up-right-from-square"></i>
                                 </a>
-                                <a href="https://www.figma.com/design/rV0SOxc7nr0Z5z57hPabE2/Capstone-Wireframe-Mobile-?node-id=0-1&t=hWJuyXLoktAWWqZ0-1" target="_blank" rel="noopener" class="figma-live-link">
-                                    <i class="fas fa-mobile-screen"></i>
-                                    <span>Mobile Platform</span>
+                                <a href="https://www.figma.com/design/VByaOE9HaSPpweARxlsu1e/All-In-One-Planner-PLANORA-?node-id=94-1446&t=fMcYZSxlJb2bHxfU-1" target="_blank" rel="noopener" class="figma-live-link">
+                                    <i class="fas fa-pencil-ruler"></i>
+                                    <span>High Fidelity</span>
                                     <i class="fas fa-arrow-up-right-from-square"></i>
                                 </a>
                             </div>
@@ -895,48 +876,6 @@
 
         window.addEventListener('scroll', updateTimeline);
         updateTimeline();
-
-        // Figma preview switch (Role: User / Admin)
-        const roleSwitch = document.getElementById('roleSwitch');
-        const figmaViews = document.querySelectorAll('.figma-view');
-        const figmaCaption = document.getElementById('figmaCaption');
-        const figmaCaptions = {
-            user: 'User Wireframes',
-            admin: 'Admin Wireframes'
-        };
-
-        function showFigmaView(role) {
-            figmaViews.forEach(view => {
-                view.classList.toggle('active', view.dataset.view === role);
-            });
-            if (figmaCaption && figmaCaptions[role]) {
-                figmaCaption.textContent = figmaCaptions[role];
-            }
-        }
-
-        if (roleSwitch) {
-            roleSwitch.querySelectorAll('button').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    roleSwitch.querySelectorAll('button').forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    showFigmaView(btn.dataset.role);
-                });
-            });
-        }
-
-        // Image sliders within each figma view
-        document.querySelectorAll('.figma-view').forEach(view => {
-            const slides = view.querySelectorAll('.slide');
-            let currentSlide = 0;
-            if (slides.length < 2) return;
-
-            setInterval(() => {
-                if (!view.classList.contains('active')) return;
-                slides[currentSlide].classList.remove('active');
-                currentSlide = (currentSlide + 1) % slides.length;
-                slides[currentSlide].classList.add('active');
-            }, 2500);
-        });
 
         // Project gallery sliders
         document.querySelectorAll('.project-gallery').forEach(gallery => {
